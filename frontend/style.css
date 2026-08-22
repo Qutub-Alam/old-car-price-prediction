@@ -18,22 +18,24 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1050px;
+    max-width: 1350px;
 }
 
 .main-layout {
-    display: grid;
+    display: flex;
+    flex-wrap: nowrap;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 25px;
-    align-items: start;
+    align-items: flex-start;
 }
 
 .card {
     background: #181b23;
     border: 1px solid #292d38;
     border-radius: 14px;
-    padding: 35px;
+    padding: 25px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
 }
 
 h1 {
@@ -46,11 +48,11 @@ h1 {
 .subtitle {
     text-align: center;
     color: #9ca3af;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .form-group {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .form-row {
@@ -65,7 +67,7 @@ h1 {
 
 label {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 5px;
     font-size: 14px;
     font-weight: bold;
     color: #d1d5db;
@@ -254,7 +256,7 @@ button:disabled {
     border-top: 1px solid #292d38;
     color: #6b7280;
     font-size: 11px;
-    line-height: 1.4;
+    line-height: 1;
 }
 
 /* ==========================================
@@ -272,7 +274,8 @@ button:disabled {
 }
 
 .warning {
-    margin-top: 15px;
+    position: absolute;
+    margin: 0;
     padding: 12px 15px;
     border: 1px solid #a16207;
     border-radius: 8px;
@@ -280,6 +283,8 @@ button:disabled {
     color: #fde68a;
     font-size: 14px;
     line-height: 1.5;
+    text-align: center;
+  
 }
 
 .hidden {

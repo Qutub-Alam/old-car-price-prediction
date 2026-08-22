@@ -5,6 +5,7 @@ const loading=document.getElementById("loading");
 const result=document.getElementById("result");
 const predictedPrice=document.getElementById("predictedPrice");
 const errorBox=document.getElementById("error");
+const warningBox=document.getElementById("warning");
 const resetButton=document.getElementById("resetButton");
 
 let cars=[];
@@ -136,6 +137,7 @@ form.addEventListener("submit",async function(event){
 
     result.classList.add("hidden");
     errorBox.classList.add("hidden");
+    warningBox.classList.add("hidden");
     loading.classList.remove("hidden");
 
     const data={
@@ -175,7 +177,7 @@ form.addEventListener("submit",async function(event){
         result.classList.remove("hidden");
 
         if(responseData.warning){
-            showError(responseData.warning);
+            showWarning(responseData.warning);
         }
 
     }catch(error){
@@ -195,6 +197,7 @@ resetButton.addEventListener("click",function(){
 
     result.classList.add("hidden");
     errorBox.classList.add("hidden");
+    warningBox.classList.add("hidden");
     loading.classList.add("hidden");
 });
 
@@ -209,6 +212,11 @@ function formatIndianCurrency(value){
 function showError(message){
     errorBox.textContent=message;
     errorBox.classList.remove("hidden");
+}
+
+function showWarning(message){
+    warningBox.textContent=message;
+    warningBox.classList.remove("hidden");
 }
 
 loadCars();
